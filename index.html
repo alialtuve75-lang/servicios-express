@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios Express - Marketplace del Hogar</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <h1>Soluciones Rápidas para tu Hogar</h1>
+        <p>Elige el servicio que necesitas y te enviamos un técnico hoy mismo.</p>
+        
+        <div class="filtros">
+            <button class="btn-filtro activo" onclick="filtrarServicios('todos', this)">Todos</button>
+            <button class="btn-filtro" onclick="filtrarServicios('electricidad', this)">Electricidad</button>
+            <button class="btn-filtro" onclick="filtrarServicios('plomeria', this)">Plomería</button>
+            <button class="btn-filtro" onclick="filtrarServicios('construccion', this)">Construcción</button>
+            <button class="btn-filtro" onclick="filtrarServicios('pintura', this)">pintura</button>
+            <button class="btn-filtro" onclick="filtrarServicios('delivery', this)">delivery</button>
+
+        </div>
+    </header>
+
+    <!-- Aquí JavaScript cargará las tarjetas de servicios -->
+    <main id="contenedor-servicios" class="grid-servicios"></main>
+
+    <!-- Ventana emergente para pedir el servicio -->
+    <div id="modal-solicitud" class="modal oculto">
+        <div class="modal-contenido">
+            <span class="cerrar" onclick="cerrarModal()">&times;</span>
+            <h2 id="titulo-servicio-modal">Solicitar Servicio</h2>
+            <p id="precio-servicio-modal" class="precio-destacado"></p>
+            
+            <form id="formulario-whatsapp">
+                <input type="hidden" id="servicio-seleccionado">
+                
+                <label for="nombre-cliente">Tu Nombre:</label>
+                <input type="text" id="nombre-cliente" placeholder="Ej. Carlos Pérez" required>
+
+                <label for="direccion-cliente">Dirección o Sector:</label>
+                <input type="text" id="direccion-cliente" placeholder="Ej. Urb. Alto Barinas, Calle 4" required>
+
+                <label for="detalles-cliente">Detalles del problema:</label>
+                <textarea id="detalles-cliente" rows="3" placeholder="Ej. Se quemó un bombillo en la sala o hay una fuga en el lavamanos..." required></textarea>
+
+                <button type="submit" class="btn-whatsapp">
+                    Enviar solicitud por WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
